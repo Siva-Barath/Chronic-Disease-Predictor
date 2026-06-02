@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack Pro - AI-Powered Chronic Disease Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #2563eb !important;
+        }
+        
+        .navbar-brand i {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #4f46e5, #2563eb, #8b5cf6);
+            background-size: 300% 300%;
+            animation: gradientShift 10s ease infinite;
+            color: white;
+            padding: 120px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-tagline {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        .ai-brain-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 300px;
+        }
+        
+        .brain-pulse {
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.9);
+            animation: brainPulse 3s ease-in-out infinite;
+            position: relative;
+        }
+        
+        @keyframes brainPulse {
+            0%, 100% { 
+                transform: scale(1); 
+                opacity: 0.9;
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+            }
+            50% { 
+                transform: scale(1.1); 
+                opacity: 1;
+                filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.5));
+            }
+        }
+        
+        .neural-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: dotFloat 4s ease-in-out infinite;
+        }
+        
+        .dot:nth-child(1) { top: 20%; left: 20%; animation-delay: 0s; }
+        .dot:nth-child(2) { top: 30%; right: 25%; animation-delay: 1s; }
+        .dot:nth-child(3) { bottom: 25%; left: 30%; animation-delay: 2s; }
+        .dot:nth-child(4) { top: 60%; right: 20%; animation-delay: 0.5s; }
+        
+        @keyframes dotFloat {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        /* Glass Cards */
+        .feature-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            padding: 2rem;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(37, 99, 235, 0.4);
+        }
+        
+        /* Supported Conditions */
+        .stats-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .condition-wave {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4f46e5, transparent);
+            margin: 2rem auto;
+            width: 200px;
+            border-radius: 2px;
+        }
+        
+        .condition-icon {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        
+        .condition-item:hover .condition-icon {
+            transform: scale(1.1);
+        }
+        
+        .heart-condition { color: #ef4444; }
+        .diabetes-condition { color: #3b82f6; }
+        .hypertension-condition { color: #f97316; }
+        .kidney-condition { color: #8b5cf6; }
+        .respiratory-condition { color: #10b981; }
+        .more-condition { color: #6b7280; }
+        
+        .condition-item:hover .heart-condition { box-shadow: 0 0 25px rgba(239, 68, 68, 0.5); }
+        .condition-item:hover .diabetes-condition { box-shadow: 0 0 25px rgba(59, 130, 246, 0.5); }
+        .condition-item:hover .hypertension-condition { box-shadow: 0 0 25px rgba(249, 115, 22, 0.5); }
+        .condition-item:hover .kidney-condition { box-shadow: 0 0 25px rgba(139, 92, 246, 0.5); }
+        .condition-item:hover .respiratory-condition { box-shadow: 0 0 25px rgba(16, 185, 129, 0.5); }
+        
+        /* How It Works */
+        .step-number {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+            animation: pulse 3s infinite;
+            transition: all 0.3s ease;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+        
+        .step-number:hover {
+            transform: scale(1.1) !important;
+        }
+        
+        .step-1 { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .step-2 { background: linear-gradient(135deg, #10b981, #059669); }
+        .step-3 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .step-4 { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            padding: 80px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .btn-glow {
+            background: white;
+            color: #2563eb;
+            font-weight: 600;
+            border-radius: 30px;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px);
+            color: #1d4ed8;
+        }
+        
+        .btn-outline-glow {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+            border-radius: 30px;
+            padding: 13px 38px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-outline-glow:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #cbd5e1;
+            padding: 40px 0 20px;
+        }
+        
+        .footer h6 {
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* Floating Chatbot */
+        .floating-chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: chatbotPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes chatbotPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .floating-chatbot:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(79, 70, 229, 0.6);
+        }
+        
+        /* Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: particleFloat 8s linear infinite;
+        }
+        
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 1.5s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 3.5s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 2.5s; }
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0 60px;
+            }
+            
+            .brain-pulse {
+                font-size: 5rem;
+            }
+            
+            .floating-chatbot {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-brain me-2"></i>MediTrack Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-primary ms-2 px-3" href="/login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-primary ms-2 px-3 text-white" href="/signup">Sign Up</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <div class="hero-tagline" data-aos="fade-up">
+                            <i class="fas fa-sparkles me-2"></i>
+                            Smarter Health Decisions with Predictive AI
+                        </div>
+                        <h1 class="display-4 fw-bold mb-4" data-aos="fade-up" data-aos-delay="200">
+                            AI-Powered Chronic Disease Management
+                        </h1>
+                        <p class="lead mb-4" data-aos="fade-up" data-aos-delay="400">
+                            Transform your health journey with intelligent predictions, personalized insights, and comprehensive tracking for better outcomes.
+                        </p>
+                        <div class="d-flex gap-3" data-aos="fade-up" data-aos-delay="600">
+                            <a href="/signup" class="btn-glow">Get Started Free</a>
+                            <a href="#how-it-works" class="btn-outline-glow">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="ai-brain-visual" data-aos="zoom-in" data-aos-delay="800">
+                        <i class="fas fa-brain brain-pulse"></i>
+                        <div class="neural-dots">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-bold">Comprehensive Health Management</h2>
+                <p class="lead text-muted">Everything you need to track, predict, and manage chronic diseases</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card feature-card border-0">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h5 class="card-title">AI Disease Prediction</h5>
+                            <p class="card-text">Advanced machine learning models predict disease progression and complications with 85-92% accuracy.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card feature-card border-0">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <h5 class="card-title">Smart Medication Tracking</h5>
+                            <p class="card-text">Intelligent reminders, interaction warnings, and compliance monitoring for optimal medication management.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card feature-card border-0">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <h5 class="card-title">Prescription Scanner</h5>
+                            <p class="card-text">Scan prescriptions with your camera for instant medication analysis and drug interaction checks.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card feature-card border-0">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h5 class="card-title">AI Health Assistant</h5>
+                            <p class="card-text">24/7 AI chatbot for health questions, medication guidance, and personalized recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card feature-card border-0">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h5 class="card-title">Comprehensive Reports</h5>
+                            <p class="card-text">Detailed health reports with PDF export for sharing with healthcare providers.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="card feature-card border-0">
+                        <div class="card-body text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h5 class="card-title">Secure & Private</h5>
+                            <p class="card-text">Bank-level security with encrypted data storage and HIPAA-compliant privacy protection.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Diseases -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-6 fw-bold">Supported Chronic Conditions</h2>
+                <p class="lead text-muted">Comprehensive management for major chronic diseases</p>
+                <div class="condition-wave"></div>
+            </div>
+            
+            <div class="row text-center">
+                <div class="col-md-2 col-6 mb-4">
+                    <div class="condition-item" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="condition-icon heart-condition">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h6>Heart Disease</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-4">
+                    <div class="condition-item" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="condition-icon diabetes-condition">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h6>Diabetes</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-4">
+                    <div class="condition-item" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="condition-icon hypertension-condition">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h6>Hypertension</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-4">
+                    <div class="condition-item" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="condition-icon kidney-condition">
+                            <i class="fas fa-procedures"></i>
+                        </div>
+                        <h6>Kidney Disease</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-4">
+                    <div class="condition-item" data-aos="zoom-in" data-aos-delay="500">
+                        <div class="condition-icon respiratory-condition">
+                            <i class="fas fa-lungs"></i>
+                        </div>
+                        <h6>COPD/Asthma</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6 mb-4">
+                    <div class="condition-item" data-aos="zoom-in" data-aos-delay="600">
+                        <div class="condition-icon more-condition">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <h6>More Coming</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-6 fw-bold">How MediTrack Pro Works</h2>
+                <p class="lead text-muted">Simple steps to better health management</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-3 text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-number step-1">1</div>
+                    <h5>Create Account</h5>
+                    <p class="text-muted">Sign up and complete your health profile with medical history and current conditions.</p>
+                </div>
+                
+                <div class="col-md-3 text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-number step-2">2</div>
+                    <h5>Input Health Data</h5>
+                    <p class="text-muted">Enter vital signs, lab results, medications, and lifestyle factors for accurate analysis.</p>
+                </div>
+                
+                <div class="col-md-3 text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-number step-3">3</div>
+                    <h5>Get AI Predictions</h5>
+                    <p class="text-muted">Receive personalized disease progression forecasts and complication risk assessments.</p>
+                </div>
+                
+                <div class="col-md-3 text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="step-number step-4">4</div>
+                    <h5>Take Action</h5>
+                    <p class="text-muted">Follow personalized recommendations and share reports with your healthcare team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container text-center">
+            <div class="cta-content" data-aos="fade-up">
+                <h2 class="display-5 fw-bold mb-4">Ready to Take Control of Your Health?</h2>
+                <p class="lead mb-4">Join thousands of patients using MediTrack Pro for better chronic disease management</p>
+                <div class="d-flex justify-content-center gap-3 mb-4">
+                    <a href="/signup" class="btn-glow">Start Free Trial</a>
+                    <a href="/login" class="btn-outline-glow">Login</a>
+                </div>
+                <p class="mt-4 text-muted">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    Secure • Private • HIPAA Compliant
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h6><i class="fas fa-brain me-2"></i>MediTrack Pro</h6>
+                    <p class="text-muted small">Advanced chronic disease management platform powered by AI.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#features" class="text-muted small text-decoration-none">Features</a></li>
+                        <li><a href="#how-it-works" class="text-muted small text-decoration-none">How It Works</a></li>
+                        <li><a href="/login" class="text-muted small text-decoration-none">Login</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6>Legal</h6>
+                    <p class="text-muted small mb-0">
+                        ⚠️ For educational purposes only. Always consult healthcare professionals for medical decisions.
+                    </p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: #374151;">
+            <div class="text-center">
+                <p class="text-muted small mb-0">&copy; 2025 MediTrack Pro | Powered by AI Vision</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot -->
+    <div class="floating-chatbot" onclick="window.location.href='/chatbot'">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

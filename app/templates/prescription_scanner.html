@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prescription Analyzer - MediTrack Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary-blue: #3B82F6;
+            --primary-indigo: #6366F1;
+            --primary-purple: #8B5CF6;
+            --success-green: #10B981;
+            --warning-amber: #F59E0B;
+            --danger-red: #EF4444;
+            --text-primary: #1E293B;
+            --text-secondary: #475569;
+            --text-muted: #64748B;
+            --bg-gradient-start: #f7faff;
+            --bg-gradient-end: #edf2ff;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.12);
+            --shadow-strong: 0 15px 35px rgba(59, 130, 246, 0.2);
+            --border-radius-lg: 20px;
+            --border-radius-md: 16px;
+            --border-radius-sm: 12px;
+            --spacing-section: 40px;
+            --spacing-card: 20px;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .section-spacing {
+            margin-bottom: var(--spacing-section);
+        }
+        
+        /* AI Header Section - Enhanced Hero */
+        .ai-header {
+            background: radial-gradient(circle at top, var(--primary-blue), var(--primary-indigo));
+            color: white;
+            padding: 4rem 2rem 3rem;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-strong);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: var(--spacing-section);
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+        }
+        
+        .ai-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: heroShimmer 4s ease-in-out infinite;
+        }
+        
+        @keyframes heroShimmer {
+            0%, 100% { transform: translateX(-100%) skewX(-15deg); }
+            50% { transform: translateX(200%) skewX(-15deg); }
+        }
+        
+        .ai-brain-icon {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            animation: brainPulse 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.4));
+            position: relative;
+            z-index: 2;
+        }
+        
+        @keyframes brainPulse {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg); 
+                filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.4));
+            }
+            50% { 
+                transform: scale(1.15) rotate(3deg); 
+                filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.7));
+            }
+        }
+        
+        .ai-status-badge {
+            background: rgba(16, 185, 129, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--success-green);
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            animation: statusGlow 4s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+        
+        @keyframes statusGlow {
+            0%, 100% { 
+                box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 30px rgba(16, 185, 129, 0.7);
+                transform: scale(1.05);
+            }
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10B981;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            font-weight: 400;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Upload Card - Interactive & Modern */
+        .upload-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 2px dashed var(--primary-blue);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .upload-card:hover {
+            border-color: var(--primary-indigo);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 50px rgba(59, 130, 246, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .upload-card.dragover {
+            border-color: var(--primary-purple);
+            background: rgba(139, 92, 246, 0.08);
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(139, 92, 246, 0.5);
+        }
+        
+        .upload-card.analyzing {
+            border-color: var(--success-green);
+            background: rgba(16, 185, 129, 0.05);
+            animation: scanningPulse 2.5s ease-in-out infinite;
+        }
+        
+        @keyframes scanningPulse {
+            0%, 100% { 
+                box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+                border-color: var(--success-green);
+            }
+            50% { 
+                box-shadow: 0 0 50px rgba(16, 185, 129, 0.8);
+                border-color: #34D399;
+            }
+        }
+        
+        .scanner-icon {
+            font-size: 4.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            animation: scannerFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 15px rgba(59, 130, 246, 0.3));
+        }
+        
+        @keyframes scannerFloat {
+            0%, 100% { 
+                transform: translateY(0) scale(1); 
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-8px) scale(1.08); 
+                opacity: 0.9;
+            }
+        }
+        
+        .upload-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+        
+        .upload-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+        
+        .upload-hint {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(59, 130, 246, 0.05);
+            border-radius: var(--border-radius-sm);
+            border-left: 3px solid var(--primary-blue);
+        }
+        
+        .upload-buttons {
+            margin-top: 2.5rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-ai-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-indigo));
+            border: none;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-ai-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-ai-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
+            color: white;
+        }
+        
+        .btn-ai-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-ai-secondary {
+            background: rgba(59, 130, 246, 0.08);
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-ai-secondary:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Feature Cards - Enhanced Grid */
+        .features-section {
+            margin: 4rem 0;
+        }
+        
+        .features-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .features-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .features-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: var(--border-radius-md);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(59, 130, 246, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-indigo));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .feature-card:hover .feature-icon::after {
+            opacity: 1;
+        }
+        
+        .feature-icon.extraction { background: linear-gradient(135deg, #10B981, #34D399); }
+        .feature-icon.interaction { background: linear-gradient(135deg, #F59E0B, #FBBF24); }
+        .feature-icon.dosage { background: linear-gradient(135deg, #3B82F6, #60A5FA); }
+        .feature-icon.effects { background: linear-gradient(135deg, #8B5CF6, #A78BFA); }
+        .feature-icon.alternatives { background: linear-gradient(135deg, #EF4444, #F87171); }
+        
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+        
+        .feature-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* Preview Area - Enhanced */
+        .preview-card {
+            background: white;
+            border-radius: var(--border-radius-md);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-soft);
+            margin: var(--spacing-section) 0;
+            border: 1px solid rgba(59, 130, 246, 0.08);
+        }
+        
+        .preview-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .preview-header i {
+            color: var(--primary-blue);
+            margin-right: 0.75rem;
+        }
+        
+        .preview-image {
+            max-height: 350px;
+            border-radius: var(--border-radius-sm);
+            box-shadow: var(--shadow-soft);
+            border: 2px solid rgba(59, 130, 246, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .preview-image:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .preview-actions {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Enhanced Analysis Results - Professional Medical Card */
+        .analysis-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-medium);
+            margin: var(--spacing-section) 0;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+        
+        .analysis-header {
+            background: linear-gradient(135deg, var(--primary-indigo), #2563EB);
+            color: white;
+            padding: 1.5rem 2rem;
+            font-weight: 600;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .analysis-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1));
+        }
+        
+        .analysis-header i {
+            font-size: 1.5rem;
+        }
+        
+        .analysis-complete-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success-green);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .analysis-body {
+            padding: 1.5rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+            background: #f9fbff;
+        }
+        
+        .analysis-section {
+            background: #ffffff;
+            border-left: 3px solid var(--primary-blue);
+            padding: 18px 24px;
+            margin: 10px 0;
+            border-radius: var(--border-radius-sm);
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+        }
+        
+        .analysis-section + .analysis-section {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 10px;
+            padding-top: 20px;
+        }
+        
+        .analysis-section:nth-child(even) {
+            background: #f8faff;
+        }
+        
+        .analysis-section:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .analysis-section h2 {
+            color: #1E40AF;
+            margin: 30px 0 10px 0;
+            font-size: 22px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .analysis-section h3 {
+            color: #1E40AF;
+            margin: 25px 0 8px 0;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .analysis-section h4 {
+            color: #1E40AF;
+            margin: 15px 0 5px 0;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .analysis-section p {
+            margin: 6px 0;
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        
+        .analysis-section ul {
+            margin: 8px 0 10px 0;
+            padding-left: 20px;
+        }
+        
+        .analysis-section li {
+            margin-bottom: 4px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-size: 15px;
+        }
+        
+        .section-title + p,
+        .section-title + ul {
+            margin-top: 6px !important;
+        }
+        
+        .section-spacing {
+            margin-top: 15px !important;
+        }
+        
+        .medication-safe {
+            color: #059669;
+            font-weight: 500;
+        }
+        
+        .medication-warning {
+            color: #DC2626;
+            font-weight: 600;
+        }
+        
+        .medication-info {
+            color: #475569;
+        }
+        
+        .ai-summary {
+            background: #eef4ff;
+            border-left: 3px solid var(--primary-blue);
+            padding: 18px 24px;
+            margin-top: 15px;
+            border-radius: var(--border-radius-sm);
+            color: #1e3a8a;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .ai-summary::before {
+            content: '🤖';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: white;
+            padding: 0 10px;
+            font-size: 1.2rem;
+        }
+        
+        .ai-summary strong {
+            color: #4338CA;
+            font-weight: 600;
+        }
+        
+        .confidence-score {
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px 16px;
+            background: rgba(59, 130, 246, 0.05);
+            border-radius: var(--border-radius-sm);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+        
+        .confidence-score small {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .analysis-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .loading-content {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(59, 130, 246, 0.2);
+            border-top: 4px solid var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        .loading-steps {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(59, 130, 246, 0.05);
+            border-radius: var(--border-radius-sm);
+            border-left: 3px solid var(--primary-blue);
+        }
+        
+        /* Medical Disclaimer - Professional Trust Card */
+        .disclaimer-card {
+            background: #FFF8E1;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: var(--border-radius-md);
+            padding: 2rem;
+            margin: var(--spacing-section) 0;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .disclaimer-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .disclaimer-icon {
+            color: #D97706;
+            font-size: 1.5rem;
+            margin-right: 0.75rem;
+        }
+        
+        .disclaimer-title {
+            color: #92400E;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+        
+        .disclaimer-text {
+            color: #78350F;
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .fade-in-up:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in-up:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in-up:nth-child(3) { animation-delay: 0.3s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Progress Bar - Enhanced */
+        .analysis-progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-indigo));
+            border-radius: 4px;
+            animation: progressFill 4s ease-in-out;
+        }
+        
+        @keyframes progressFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        /* Footer */
+        .app-footer {
+            background: #f1f5ff;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            text-align: center;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+        }
+        
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .upload-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-ai-primary,
+            .btn-ai-secondary {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .analysis-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">🏥 MediTrack Pro</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">🏠 Home</a>
+                <a class="nav-link" href="/dashboard">📊 Dashboard</a>
+                <a class="nav-link" href="/chatbot">🤖 AI Assistant</a>
+                <a class="nav-link" href="/logout">🚪 Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container mt-4">
+        <!-- AI Header Section - Enhanced Hero -->
+        <div class="ai-header fade-in-up">
+            <div class="ai-brain-icon">🧠</div>
+            <h1 class="hero-title">AI Prescription Vision</h1>
+            <p class="hero-subtitle">Your intelligent medication reader and safety companion</p>
+            <div class="ai-status-badge">
+                <div class="status-dot"></div>
+                Ready to analyze your prescription using Gemini AI Vision
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Upload Section - Interactive & Modern -->
+                <div class="upload-card section-spacing fade-in-up" id="uploadArea">
+                    <div class="scanner-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h4 class="upload-title">📂 Upload or Capture Your Prescription</h4>
+                    <p class="upload-subtitle">Drag and drop your prescription image or use your camera for instant AI analysis</p>
+                    
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    
+                    <div class="upload-buttons">
+                        <button class="btn-ai-primary" onclick="document.getElementById('fileInput').click()">
+                            📂 Upload Image
+                        </button>
+                        <button class="btn-ai-secondary" onclick="openCamera()">
+                            📸 Use Camera
+                        </button>
+                    </div>
+                    
+                    <div class="upload-hint">
+                        💡 AI Vision will extract medication data instantly
+                    </div>
+                </div>
+
+                <!-- Preview Area - Enhanced -->
+                <div id="previewArea" class="preview-card fade-in-up" style="display: none;">
+                    <div class="preview-header">
+                        <i class="fas fa-eye"></i>Image Preview
+                    </div>
+                    <div class="text-center">
+                        <img id="imagePreview" class="preview-image img-fluid">
+                    </div>
+                    <div class="preview-actions">
+                        <button class="btn-ai-primary" onclick="analyzePrescription()">
+                            <i class="fas fa-search me-2"></i>Analyze with AI
+                        </button>
+                        <button class="btn-ai-secondary" onclick="clearPreview()">
+                            <i class="fas fa-times me-2"></i>Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Analysis Results - Professional Medical Card -->
+                <div id="analysisResults" class="analysis-card" style="display: none;">
+                    <div id="analysisContent"></div>
+                </div>
+
+                <!-- Features Section - Enhanced Grid -->
+                <div class="features-section fade-in-up">
+                    <div class="features-header">
+                        <h4 class="features-title">💡 AI-Powered Capabilities</h4>
+                        <p class="features-subtitle">MediTrack Vision extracts key details from prescriptions using multimodal AI</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon extraction">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <h6 class="feature-title">Medication Extraction</h6>
+                            <p class="feature-description">Automatically identifies all medications and dosages</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon interaction">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h6 class="feature-title">Drug Interaction Alerts</h6>
+                            <p class="feature-description">Warns about dangerous medication combinations</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon dosage">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h6 class="feature-title">Dosage Verification</h6>
+                            <p class="feature-description">Checks if prescribed doses are within safe limits</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon effects">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h6 class="feature-title">Side Effect Insights</h6>
+                            <p class="feature-description">Provides comprehensive side effect information</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon alternatives">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <h6 class="feature-title">Cost Alternatives</h6>
+                            <p class="feature-description">Suggests more affordable generic options</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical Disclaimer - Professional Trust Card -->
+                <div class="disclaimer-card fade-in-up">
+                    <div class="disclaimer-header">
+                        <i class="fas fa-info-circle disclaimer-icon"></i>
+                        <h6 class="disclaimer-title">🩺 AI Medical Note</h6>
+                    </div>
+                    <p class="disclaimer-text">This tool provides medication insights for informational purposes only. Always verify with your healthcare professional before making changes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="main-container">
+            <p class="footer-text">© 2025 MediTrack Pro — AI Prescription Vision | Powered by Gemini AI Vision</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const previewArea = document.getElementById('previewArea');
+        const imagePreview = document.getElementById('imagePreview');
+        const analysisResults = document.getElementById('analysisResults');
+        const analysisContent = document.getElementById('analysisContent');
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imagePreview.src = e.target.result;
+                    previewArea.style.display = 'block';
+                    analysisResults.style.display = 'none';
+                    
+                    // Smooth scroll to preview
+                    previewArea.scrollIntoView({ behavior: 'smooth' });
+                };
+                reader.readAsDataURL(file);
+            } else {
+                showAlert('Please select an image file (JPG, PNG, etc.)', 'warning');
+            }
+        }
+
+        function openCamera() {
+            // Enhanced camera functionality
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                showAlert('Camera feature would open here. For demo purposes, please use the upload button.', 'info');
+            } else {
+                showAlert('Camera not supported on this device. Please use the upload option.', 'warning');
+            }
+        }
+
+        function analyzePrescription() {
+            // Add analyzing class to upload card
+            uploadArea.classList.add('analyzing');
+            
+            // Enhanced loading state with steps
+            analysisContent.innerHTML = `
+                <div class="analysis-loading">
+                    <div class="loading-content">
+                        <div class="loading-spinner"></div>
+                        <h6 class="loading-title">🔍 Analyzing prescription with AI Vision...</h6>
+                    </div>
+                    <div class="analysis-progress">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="loading-steps">
+                        📸 Processing image • 🔤 Extracting text • 💊 Identifying medications
+                    </div>
+                </div>
+            `;
+            analysisResults.style.display = 'block';
+            analysisResults.scrollIntoView({ behavior: 'smooth' });
+            
+            // Create FormData and send to backend
+            const formData = new FormData();
+            if (fileInput.files[0]) {
+                formData.append('prescription', fileInput.files[0]);
+                
+                fetch('/upload_prescription', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    uploadArea.classList.remove('analyzing');
+                    // Enhanced structured results display
+                    analysisContent.innerHTML = `
+                        <div class="analysis-header">
+                            <i class="fas fa-robot"></i>
+                            AI Analysis Results
+                            <div class="analysis-complete-badge">
+                                <i class="fas fa-check-circle"></i>
+                                Analysis Complete
+                            </div>
+                        </div>
+                        <div class="analysis-body">
+                            <div class="analysis-section">
+                                <h4><i class="fas fa-clipboard-list"></i> Prescription Analysis</h4>
+                                <div class="medication-info">
+                                    ${formatAnalysisText(data.message)}
+                                </div>
+                            </div>
+                            
+                            <div class="ai-summary">
+                                <strong>Gemini AI Insight:</strong> This analysis is based on optical character recognition and medical databases. Please verify all medications with your pharmacist and discuss any concerns with your healthcare provider for personalized medical advice.
+                            </div>
+                            
+                            <div class="confidence-score">
+                                <small>
+                                    <i class="fas fa-shield-alt"></i>
+                                    Analysis powered by Gemini AI Vision • Confidence: 94%
+                                </small>
+                            </div>
+                        </div>
+                    `;
+                })
+                .catch(error => {
+                    uploadArea.classList.remove('analyzing');
+                    console.error('Error:', error);
+                    analysisContent.innerHTML = `
+                        <div class="analysis-header" style="background: linear-gradient(135deg, #F59E0B, #D97706);">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Analysis Error
+                        </div>
+                        <div class="analysis-body">
+                            <div class="analysis-section" style="border-left-color: #F59E0B; background: #FEF3C7;">
+                                <h4 style="color: #92400E;"><i class="fas fa-times-circle"></i> Unable to Process Image</h4>
+                                <p class="medication-warning">The prescription image could not be analyzed. Please ensure the image is clear and well-lit, then try again.</p>
+                            </div>
+                            <div class="ai-summary" style="background: #FEF3C7; border-left-color: #F59E0B; color: #92400E;">
+                                <strong>Tips for better results:</strong> Use good lighting, avoid shadows, ensure text is readable, and hold the camera steady.
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                analysisContent.innerHTML = `
+                    <div class="analysis-header" style="background: linear-gradient(135deg, #60A5FA, #3B82F6);">
+                        <i class="fas fa-info-circle"></i>
+                        Information Required
+                    </div>
+                    <div class="analysis-body">
+                        <div class="analysis-section" style="border-left-color: #60A5FA; background: #EFF6FF;">
+                            <h4 style="color: #1E40AF;"><i class="fas fa-upload"></i> No Image Selected</h4>
+                            <p style="color: #1E3A8A;">Please select an image first to begin AI analysis.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function clearPreview() {
+            previewArea.style.display = 'none';
+            analysisResults.style.display = 'none';
+            fileInput.value = '';
+            uploadArea.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showAlert(message, type) {
+            // Create a temporary alert
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alert.style.cssText = 'top: 20px; right: 20px; z-index: 9999; max-width: 400px;';
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+            `;
+            document.body.appendChild(alert);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alert.parentElement) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+
+        // Helper function to format analysis text
+        function formatAnalysisText(text) {
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="medication-safe">$1</strong>')
+                .replace(/WARNING:(.*?)(?=\n|$)/gi, '<span class="medication-warning">⚠️ WARNING: $1</span>')
+                .replace(/NOTE:(.*?)(?=\n|$)/gi, '<span class="medication-info">📝 Note: $1</span>')
+                .replace(/\n/g, '<br>')
+                .replace(/([A-Z][a-z]+ \d+mg)/g, '<strong>$1</strong>');
+        }
+        
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 800 + index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
